@@ -1,109 +1,70 @@
-# Carbon-Removal-Analysis
-# **Understanding CO₂ Contributions and Mitigation Strategies**  
+# Carbon Removal Pathways — An Investor's Screen
 
-## **Project Overview**  
-This project analyzes carbon contributions, removal efforts, and the economic feasibility of large-scale carbon removal. It integrates real-world CO₂ data, visualizes emissions and removal trends, and evaluates the costs associated with different mitigation strategies.  
+**Question:** which carbon-removal pathways are worth buying or building at each
+price point, once you adjust for permanence, MRV credibility and realistic scale —
+and which fit emerging-market energy and land constraints?
 
-The goal is to provide a clear understanding of where we stand in terms of CO₂ emissions and what solutions might be the most practical for reducing the carbon gap.  
+This is deliberately not a climate explainer. The gap between emissions and
+removals is well documented; the open commercial question is *where the money
+should go*. All inputs are **ranges**, because in this market the spread is the
+analysis.
 
----
+## The screen
 
-## **Why This Project Matters**  
-Climate change is driven by excess greenhouse gases, primarily carbon dioxide (CO₂), in the atmosphere. While industries and governments are making efforts to cut emissions, **active CO₂ removal** is still needed to meet global climate targets.  
+| Pathway | Cost (USD/t) | Permanence | MRV (1–5) | 2050 potential | EM fit |
+|---|---|---|---|---|---|
+| Afforestation / reforestation | 5–50 | ~decades, reversible | 2 | ~2.5 Gt/yr | land vs food conflict, fire/drought reversal |
+| Soil carbon | 10–60 | ~decades | 1 | ~1.5 Gt/yr | co-benefits, but weakest measurement in class |
+| Biochar | 90–250 | centuries | 3 | ~1 Gt/yr | **strong** — crop residues, distributed kilns |
+| Enhanced rock weathering | 80–300 | 10,000+ yrs | 3 | ~1.5 Gt/yr | **strong** — basalt + warm wet farmland |
+| BECCS | 100–300 | geological | 4 | ~1.5 Gt/yr | needs biomass industry + CO₂ storage |
+| DAC + storage | 400–1,000 | geological | 5 | ~1 Gt/yr | energy-siting play — clean-grid EMs win |
 
-This project aims to answer key questions:  
-- How much CO₂ is still unaddressed?  
-- How much progress has been made in CO₂ removal?  
-- What are the most cost-effective removal strategies?  
-- Can technology scale up fast enough to bridge the gap?  
+![Cost ranges vs buyers](outputs/cost_ranges_vs_buyers.png)
+![Quality frontier](outputs/quality_frontier.png)
 
-By analyzing available data and running cost comparisons, this project provides insights for policymakers, businesses, and researchers interested in carbon capture and removal.  
+## Investment implications
 
----
+1. **The market has split in two.** Legacy voluntary credits clear at $5–20/t;
+   durable-CDR buyers (Frontier-type portfolios) pay $100–600/t. Nothing durable
+   fits inside the legacy price, so "cheap vs quality" is now the whole game —
+   own the pathway that matches your buyer, not the cheapest tonne.
+2. **Biochar and enhanced weathering are the emerging-market sweet spot.** They
+   sit inside the durable buyers' price band today, use inputs Africa has in
+   surplus (crop residue, basalt, warm wet farmland), and create farm-level
+   co-benefits that de-risk community acceptance. This is where an East-African
+   developer has a genuine cost edge over OECD projects.
+3. **DAC is an energy-infrastructure bet, not a chemistry bet.** Its cost floor is
+   set by clean power and heat prices — see the companion repo
+   [Direct-Air-Capture-Energy-Consumption](https://github.com/Keuya/Direct-Air-Capture-Energy-Consumption)
+   for why Kenya's geothermal Rift Valley is one of the best DAC sites anywhere.
+4. **MRV and permanence are bankability, not paperwork.** Buyers discount or
+   refuse tonnes they cannot verify; soil carbon's MRV problem is why its price
+   stays low despite huge potential. For project developers, MRV cost per tonne
+   behaves exactly like O&M in a power project — it belongs in the model.
 
-## **How It Works**  
+## What would change these conclusions
 
-### **1. Fetching Real-Time CO₂ Data**  
-The project pulls real-world atmospheric CO₂ concentration data from **NOAA's Mauna Loa Observatory API**, providing the latest CO₂ levels.  
+- A credible compliance price above ~$100/t (e.g. CORSIA tightening, EU CRCF)
+  would pull biochar/ERW volumes forward violently.
+- MRV breakthroughs in soil carbon would re-rate the largest-potential pathway.
+- DAC cost declines below ~$300/t would start crowding durable budgets.
 
-### **2. Visualizing Carbon Contributions vs. Removal Needs**  
-A **stacked bar chart** represents different sources of CO₂ emissions and removal efforts, highlighting the gap between them.  
+## Run it
 
-### **3. Analyzing the Carbon Gap**  
-By examining emissions, feedback loops, and current removal methods, the project identifies how much CO₂ still needs to be addressed.  
+```bash
+pip install -r requirements.txt
+python cdr_pathway_screen.py
+```
 
-### **4. Evaluating Economic Feasibility**  
-The cost-effectiveness of **Direct Air Capture (DAC) vs. Nature-Based Solutions** is analyzed, helping determine which solutions are most viable for large-scale implementation.  
+Outputs (`outputs/`): the screen as CSV, cost-range chart with buyer bands, and
+the permanence-vs-cost quality frontier.
 
----
+`carbon removal analysis.ipynb` — original exploratory notebook (NOAA CO₂ data
+pull and emissions-gap framing), kept for reference.
 
-## **Data Sources**  
-This project is based on **real-world datasets** from multiple reputable sources:  
+## Sources
 
-1. **Intergovernmental Panel on Climate Change (IPCC)** – Reports on global CO₂ emissions and removal needs.  
-   - [Source](https://www.ipcc.ch/reports/)  
-
-2. **International Energy Agency (IEA)** – CO₂ emissions data related to global energy production.  
-   - [Source](https://www.iea.org/data-and-statistics)  
-
-3. **NOAA Mauna Loa Observatory** – Real-time CO₂ concentration levels from one of the longest-running monitoring stations.  
-   - [Source](https://gml.noaa.gov/ccgg/trends/data.html)  
-
-4. **McKinsey Report on Carbon Capture Costs** – Economic analysis of carbon removal technologies.  
-   - [Source](https://www.mckinsey.com/)  
-
-5. **National Academies of Sciences, Engineering, and Medicine (NASEM)** – Research on negative emissions technologies.  
-   - [Source](https://www.nationalacademies.org/)  
-
-6. **Scientific Studies on Direct Air Capture (DAC)** – Academic papers on DAC efficiency and costs.  
-   - [Source](https://www.nature.com/)  
-
----
-
-## **Project Assumptions**  
-
-### **CO₂ Removal Estimates**  
-- **Total CO₂ to be removed**: 140 gigatonnes (Gt).  
-- **Current removal efforts**: 40 Gt.  
-- **Remaining CO₂ gap**: 100 Gt.  
-
-### **Cost Assumptions**  
-- **Direct Air Capture (DAC)**: Estimated at **$150 per tonne** of CO₂.  
-- **Nature-Based Removal**: Estimated at **$50 per tonne** of CO₂.  
-
-### **Scalability Considerations**  
-- **Nature-based solutions (forestation, soil sequestration)** are more affordable but require significant land use.  
-- **DAC is scalable and technology-driven** but remains expensive and energy-intensive.  
-- **A hybrid approach (DAC + soil carbon sequestration + enhanced weathering)** could balance cost and efficiency.  
-
----
-
-## **Key Insights from the Analysis**  
-
-1. **The current pace of CO₂ removal is not enough** – At 40 Gt, active removal is far from the 140 Gt target.  
-2. **Nature-based solutions are cheaper but have limits** – While they cost less, they require vast land areas and may not scale quickly.  
-3. **Direct Air Capture (DAC) is scalable but expensive** – At $150 per tonne, DAC is currently one of the most viable long-term solutions, but costs must be reduced.  
-4. **A mix of removal strategies is necessary** – No single solution can meet climate goals alone. Combining DAC, afforestation, and soil carbon sequestration may be the most effective approach.  
-5. **Policy and investment decisions need real data** – Economic incentives will be required to make large-scale CO₂ removal feasible.  
-
----
-This project is designed to provide clear insights into the state of carbon removal, its economic challenges, and potential solutions. By combining real-world data, visualization, and cost analysis, it serves as a foundation for more informed decision-making in the fight against climate change.  
-
-If you find this project useful or have suggestions for improvements, feel free to contribute or reach out.  
-
----
-
-## **Author**  
-
-- **Felix Keuya Baraini**  
-- **LinkedIn: [(https://www.linkedin.com/in/felix-keuya/)]**   
-
----
-
-## **License**  
-
-This project is licensed under the **MIT License**. You are free to use, modify, and distribute the code for research and educational purposes.  
-
----
-
-This document serves as the official README for the project, providing a structured and professional summary of its objectives, methodologies, and findings. If you'd like to refine or expand any sections, let me know.
+IPCC AR6 WG3 ch.12, NASEM *Negative Emissions Technologies*, Frontier/Stripe
+published purchase agreements, *State of CDR* report, Climeworks and Charm
+public pricing. Ranges are current deal ranges, not theoretical potentials.

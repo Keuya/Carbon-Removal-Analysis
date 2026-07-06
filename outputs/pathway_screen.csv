@@ -1,0 +1,7 @@
+name,cost_low,cost_high,permanence_yrs,mrv_score,potential_gt_2050,em_fit,cost_mid
+Afforestation / reforestation,5,50,40,2,2.5,land conflicts with food; reversal risk in fire/drought zones,27.5
+Soil carbon,10,60,25,1,1.5,smallholder co-benefits but measurement is the weakest in class,35.0
+Biochar,90,250,500,3,1.0,"strong EM fit: crop residues, distributed kilns, agronomic upside",170.0
+Enhanced rock weathering,80,300,10000,3,1.5,"strong EM fit: basalt + warm wet farmland (E. Africa, W. Africa)",190.0
+BECCS,100,300,10000,4,1.5,needs existing biomass industry + CO2 storage; rare in EM today,200.0
+DAC + storage,400,1000,10000,5,1.0,energy-siting play: clean-grid EMs (Kenya geothermal) are prime sites,700.0
