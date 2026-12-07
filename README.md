@@ -43,6 +43,14 @@ analysis.
    stays low despite huge potential. For project developers, MRV cost per tonne
    behaves exactly like O&M in a power project — it belongs in the model.
 
+## Update, December 2026
+
+Knowledge refresh. The screen is unchanged; the full note with sources and caveats is in [docs/knowledge_update_2026-12.md](docs/knowledge_update_2026-12.md).
+
+- The CDR.fyi and OPIS 2026 survey puts the average gap between what durable buyers expect to pay and suppliers expect to receive at US$98 per tonne, narrowing to a projected US$48 by 2030. Neither side expects durable removal near US$100 per tonne by 2030.
+- Reported prices per pathway differ across secondary sources. Enhanced weathering is reported near US$300 to 352 per tonne, at or above the top of the range in this screen.
+- Frontier reportedly added US$915 million in 2026, taking its total to US$1.8 billion. Kenya's National Circular Economy Strategy now recognises carbon removal.
+
 ## What would change these conclusions
 
 - A credible compliance price above ~$100/t (e.g. CORSIA tightening, EU CRCF)
